@@ -1,0 +1,57 @@
+@model IEnumerable<TaskItem>
+
+@{
+	ViewData["Title"] = "Tasks";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+	<h1>Tasks</h1>
+	<a asp-action="Create" class="btn btn-primary">Create New Task</a>
+</div>
+
+<form asp-action="Index" method="get" class="row g-2 align-items-center mb-3">
+	<div class="col-auto">
+		<label for="isCompleted" class="visually-hidden">Status</label>
+		<select id="isCompleted" name="isCompleted" class="form-select">
+			<option value="">All</option>
+			<option value="true" selected="@(Context.Request.Query["isCompleted"] == "true")">Completed</option>
+			<option value="false" selected="@(Context.Request.Query["isCompleted"] == "false")">Pending</option>
+		</select>
+	</div>
+	<div class="col-auto form-check">
+		<input id="sortByDueDate" name="sortByDueDate" value="true" type="checkbox" class="form-check-input" checked="@(Context.Request.Query["sortByDueDate"] == "true")" />
+		<label for="sortByDueDate" class="form-check-label">Sort by Due Date</label>
+	</div>
+	<div class="col-auto">
+		<button type="submit" class="btn btn-secondary">Filter</button>
+		<a asp-action="Index" class="btn btn-link">Reset</a>
+	</div>
+</form>
+
+<table class="table table-striped">
+	<thead>
+		<tr>
+			<th>Title</th>
+			<th>Completed</th>
+			<th>Due Date</th>
+			<th>Created At</th>
+			<th></th>
+		</tr>
+	</thead>
+	<tbody>
+	@foreach (var task in Model)
+	{
+		<tr>
+			<td>@task.Title</td>
+			<td>@(task.IsCompleted ? "Yes" : "No")</td>
+			<td>@(task.DueDate?.ToString("g") ?? "-")</td>
+			<td>@task.CreatedAt.ToString("g")</td>
+			<td>
+				<a asp-action="Details" asp-route-id="@task.Id">Details</a> |
+				<a asp-action="Edit" asp-route-id="@task.Id">Edit</a> |
+				<a asp-action="Delete" asp-route-id="@task.Id">Delete</a>
+			</td>
+		</tr>
+	}
+	</tbody>
+</table>

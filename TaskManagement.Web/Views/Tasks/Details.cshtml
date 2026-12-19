@@ -1,0 +1,21 @@
+@model TaskItem
+
+@{
+	ViewData["Title"] = "Task Details";
+}
+
+<h1>Task Details</h1>
+<dl class="row">
+	<dt class="col-sm-3">Title</dt>
+	<dd class="col-sm-9">@Model.Title</dd>
+	<dt class="col-sm-3">Description</dt>
+	<dd class="col-sm-9">@(Model.Description ?? "-")</dd>
+	<dt class="col-sm-3">Completed</dt>
+	<dd class="col-sm-9">@(Model.IsCompleted ? "Yes" : "No")</dd>
+	<dt class="col-sm-3">Due Date</dt>
+	<dd class="col-sm-9">@(Model.DueDate?.ToString("g") ?? "-")</dd>
+	<dt class="col-sm-3">Created At</dt>
+	<dd class="col-sm-9">@Model.CreatedAt.ToString("g")</dd>
+</dl>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>
